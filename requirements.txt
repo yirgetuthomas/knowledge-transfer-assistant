@@ -1,0 +1,7 @@
+openai==3.68.0
+pillow==13.0.0
+pinecone==11.0.0
+pypdf==6.17.0
+pypdfium2==5.15.2
+python-dotenv==1.2.3
+streamlit==1.68.0
