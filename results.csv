@@ -1,1 +1,2 @@
 "when","label","questions","recall","precision","phrase_match","declined_correctly","supported","answers_question","seconds","tokens","est_cost","settings"
+"2026-12-15 12:14","starter","18","","","0.33","0.00","","","37","11177","0.0000","chunk_size=500 top_k=4 search_mode=shared_words pages_to_read_with_model=0 llm=google/gemma-4-26b-a4b-it:floor embed=qwen/qwen3-embedding-8b judge=google/gemma-4-26b-a4b-it:floor"
