@@ -1,0 +1,54 @@
+# The choices you can change. Keys and model names are not here: they live
+# in .env, and `python setup_check.py` sets them.
+#
+# Every test run records these choices in results.csv, so you can tell
+# which settings produced which scores.
+
+# ---------- Your documents and questions ----------
+# The starter uses the sample documents. When your own are ready, put them
+# in the documents folder, write your questions in questions.csv, and
+# change these two lines to "documents" and "questions.csv".
+documents_folder = "sample_documents"
+questions_file = "sample_questions.csv"
+
+# ---------- Milestone 1: Documents ----------
+# How many characters go in one chunk.
+chunk_size = 500
+
+# Pages to read by showing them to an AI model, for pages where plain text
+# extraction does badly. Write each as "file-name.pdf#page-number", like:
+# pages_to_read_with_model = ["parking-permit-regulations.pdf#1"]
+pages_to_read_with_model = []
+
+# After changing anything in this section, run: python build_index.py
+
+# ---------- Milestone 2: Search ----------
+# How many chunks are found and given to the model for each question.
+top_k = 4
+
+# Which search to use: "shared_words", "meaning" or "improved".
+search_mode = "shared_words"
+
+# ---------- The app ----------
+app_title = "Document Assistant"
+max_reply_tokens = 500         # the longest reply allowed, in tokens, unless a call passes its own limit
+max_questions_per_visit = 20   # the most questions one visitor can ask
+
+# ---------- Cost ----------
+# US dollars for one million tokens. Look these up on your provider's page
+# for the models named in .env. Left at 0, the cost column shows 0.
+# The chat model (LLM_MODEL):
+price_per_million_input_tokens = 0.0
+price_per_million_output_tokens = 0.0
+
+# The embedding model (EMBED_MODEL):
+price_per_million_embedding_tokens = 0.0
+
+# The reranker (RERANK_MODEL), if your search uses one. Some rerankers
+# charge for each request instead of for tokens; this leaves those out.
+price_per_million_rerank_tokens = 0.0
+
+# The judge (JUDGE_MODEL), from Milestone 4. If JUDGE_MODEL is blank, the
+# judge is the chat model: use the same prices as the chat model.
+price_per_million_judge_input_tokens = 0.0
+price_per_million_judge_output_tokens = 0.0

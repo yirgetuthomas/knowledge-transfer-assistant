@@ -1,0 +1,11 @@
+# Your keys live here. Never commit them.
+.env*
+.streamlit/secrets.toml
+
+# Python clutter
+__pycache__/
+.ipynb_checkpoints/
+.DS_Store
+
+# results.csv and the runs folder are NOT ignored on purpose.
+# They are part of what you submit.
