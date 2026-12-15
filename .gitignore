@@ -1,6 +1,7 @@
 # Your keys live here. Never commit them.
 .env*
 .streamlit/secrets.toml
+.venv
 
 # Python clutter
 __pycache__/
