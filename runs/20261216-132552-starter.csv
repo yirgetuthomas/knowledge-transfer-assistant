@@ -1,0 +1,97 @@
+"id","question","expected_answer","answer","said_covered","cited","expected_sources","retrieved","recall","precision","checks","judge","seconds","error"
+"q01","What is a solution?","Solutions are the primary mechanism for Application Lifecycle Management (ALM) in Power Platform.","Based on the text provided, it appears you are describing the **technical architecture and components of a specific application** (likely a Power Apps solution).
+
+While you haven't provided a formal ""definition"" of a solution in your text, in the context of the Microsoft Power Platform (which your text describes through references to Power Automate, AD Security Groups, and SharePoint-style lists), a **Solution** is defined as follows:
+
+### 1. The Technical Definition (Microsoft Power Platform)
+In the context of your project, a **Solution** is a ""container"" or a package used to manage and move application components between different environments (e.g., from a Development environment to a Production environment). 
+
+Instead of moving tables, flows, and apps one by one, you bundle them into a **Solution**. This ensures that when you move the app to ""Production,"" all the connected parts (like your Power Automate flows and data connections) move together and remain functional.
+
+### 2. How your specific components fit into a ""Solution""
+Based on your description, your ""Solution"" is composed of three main layers:
+
+*   **The Data Layer (Backend):** 
+    *   The SharePoint lists (implied) used for `certs/licenses/degrees` and the `Certification Tracking System list`.
+    *   The `Certification Tracking Admins` list which controls security and access levels.
+*   **The Logic Layer (Middle Tier/Power Automate):**
+    
+    *   **Instant Flows:** `GetEmployeeID_Production` (triggered by buttons) and `Export to Excel_Production` (triggered by users).
+    *   **Automated Flows:** `Certification Tracking Active User Update_Production` (triggered by changes in the IT department/AD).
+    *   **Scheduled Flows:** `Certification Update Reminder Flow_Production` (runs every 12 months).
+*   **The Presentation Layer (Frontend/Power Apps):**
+    *   The App itself, which includes the `Add New`, `Detail`, `Edit`, and `View All` screens.
+    *   The dropdown controls and buttons that trigger the flows.
+
+### Summary of your Architecture
+If you were asked to explain what this ""Solution"" does in a professional setting, you would say:
+
+> ""This is a **Certification Tracking Solution** designed to manage employee credentials. It uses a **","True","","Power Platform BestPractices.pdf#1","Certification Tracking System App - Run Book.pdf#1; Certification Tracking System App - Run Book.pdf#1; Certification Tracking System App - Run Book.pdf#1; Certification Tracking System App - Run Book.pdf#1","","","phrase_match=fail","","4.6",""
+"q02","What is the difference between managed and unmanaged solutions?","Unmanaged solutions (Development): Editable, used only in development. Managed solutions (Test/UAT/Production): Read-only in target environments","Based on the text provided, the difference between managed and unmanaged solutions is defined by their purpose, editability, and how they are used within the Application Lifecycle Management (ALM) process:
+
+### **1. Unmanaged Solutions (Development)**
+*   **Purpose:** Used exclusively in the **Development** phase.
+*   **Editability:** They are **editable**, meaning you can make changes to the components within the solution.
+*   **Usage:** They are exported as ""unmanaged"" specifically for the purpose of source control.
+
+### **2. Managed Solutions (Test/UAT/Production)**
+*   **Purpose:** Used for the **Test, UAT (User Acceptance Testing), and Production** environments.
+*   **Editability:** They are **read-only** in target environments. You cannot make direct changes to components within a managed solution once it is installed in these environments.
+*   **Key Features:**
+    *   **Support Layering:** They allow for organized deployment layers.
+    *   **Upgrades & Uninstallation:** They support versioned upgrades and allow for a ""clean uninstall"" (removing all associated components easily).
+
+### **Summary Comparison Table**
+
+| Feature | Unmanaged Solutions | Managed Solutions |
+| :--- | :--- | :--- |
+| **Primary Environment** | Development | Test, UAT, and Production |
+| **Can you edit it?** | Yes (Editable) | No (Read-only) |
+| **Best Practice** | Use to build and develop | Always ""ship"" these to production |","True","","Power Platform BestPractices.pdf#1","Power Platform BestPractices.pdf#1; Power Platform BestPractices.pdf#1; Certification Tracking System App - Run Book.pdf#1; Certification Tracking System App - Run Book.pdf#1","","","phrase_match=fail","","2.3",""
+"q03","What is the best practice when deploying a power platform solutions?","Always ship managed to Test/UAT/Prod, never build directly in production. Use patches for hot fixes and roll them into versioned upgrades.","Based on the text provided, the best practice for deploying Power Platform solutions is to follow a structured **Application Lifecycle Management (ALM)** process using different solution types across specific environments.
+
+The key components of this best practice are:
+
+**1. Use the Correct Solution Type for the Environment**
+*   **Development (Unmanaged Solutions):** You should use **Unmanaged solutions** during the development phase. These are editable and should be used only in development environments. They are also used for exporting to source control.
+*   **Test/UAT/Production (Managed Solutions):** You should use **Managed solutions** when promoting your work to non-development environments. Managed solutions are read-only, which ensures consistency and prevents unauthorized changes in those environments.
+
+**2. Utilize Solutions as the Primary ALM Mechanism**
+Instead of moving individual components, you should package everything into a solution to ensure that all dependencies are promoted consistently. This includes:
+*   Apps (Canvas Apps, etc.)
+*   Flows (Power Automate)
+*   Tables (Dataverse)
+*   Security Roles
+*   Environment Variables
+*   Connection References
+
+**Summary of the Deployment Workflow:**
+To deploy effectively, you develop in an **Unmanaged** state within a **Development** environment, and then promote that package as a **Managed** solution into your **Test, UAT, and Production** environments to ensure stability and prevent ""configuration drift.""","True","","Power Platform BestPractices.pdf#1","Power Platform BestPractices.pdf#1; Certification Tracking System App - Run Book.pdf#1; Certification Tracking System App - Run Book.pdf#1; Power Platform BestPractices.pdf#1","","","phrase_match=fail","","2.3",""
+"q04","Do I need a dataverse to deploy CoE Starter Kit?","Dataverse enabled power platform environment is required","The short answer is **Yes.**
+
+To deploy the **Microsoft CoE (Center of Excellence) Starter Kit**, you absolutely require **Microsoft Dataverse**.
+
+Here is the detailed breakdown of why Dataverse is required and how it relates to your current architecture:
+
+### 1. Why Dataverse is mandatory for the CoE Starter Kit
+The CoE Starter Kit is not a single app; it is a complex ecosystem of several components (Governance, Compliance, and Insights) that work together. 
+*   **The Data Model:** The kit relies on a complex relational data model to track Power Platform environments, flows, apps, and connections. This metadata is stored exclusively in **Dataverse tables**.
+*   **The Components:** The ""Insights"" component (the dashboards you see in Power BI) pulls data from the Dataverse tables populated by the ""Core"" components.
+*   **The Logic:** The governance processes and the automated responses to policy violations are built using Dataverse-driven logic.
+
+### 2. Comparison: Your App vs. CoE Starter Kit
+Based on the documentation you provided, there is a clear distinction between your current application and the CoE Kit:
+
+*   **Your Application:** Appears to be a custom-built **Certification Tracking System**. You are using **SharePoint Lists** (implied by your description of ""lists"" and ""fields"") and **Power Automate** to manage employee data. Your architecture is ""Lightweight/Standard"" (SharePoint + Power Automate).
+*   **CoE Starter Kit:** This is an **Enterprise-level Governance tool**. It does not use SharePoint as a backend; it uses Dataverse to store high-level telemetry about your entire Microsoft 365 tenant.
+
+### 3. Can you use your current setup to ""be"" a CoE?
+No. Your current application tracks *individual user certifications*. The CoE Starter Kit tracks *how many users are building apps, how many flows are running, and which ones are breaking company policies.* 
+
+If you are looking to implement the CoE Starter Kit, you must have:
+1.  A **Power Platform Environment** (preferably a Production environment).
+2.  A **Dataverse database** enabled in that environment.
+3.  **Global Admin or Power Platform Admin** permissions to install it.
+
+### Summary Table
+| Feature | Your Certification App | CoE Starter","True","","Prerequisites for Deploying CoE Starter Kit Using Azure DevOps.pdf#1","Certification Tracking System App - Run Book.pdf#1; Certification Tracking System App - Run Book.pdf#1; Certification Tracking System App - Run Book.pdf#1; Certification Tracking System App - Run Book.pdf#1","","","phrase_match=fail","","3.5",""

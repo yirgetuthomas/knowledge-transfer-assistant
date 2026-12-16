@@ -8,8 +8,8 @@
 # The starter uses the sample documents. When your own are ready, put them
 # in the documents folder, write your questions in questions.csv, and
 # change these two lines to "documents" and "questions.csv".
-documents_folder = "sample_documents"
-questions_file = "sample_questions.csv"
+documents_folder = "documents"
+questions_file = "questions.csv"
 
 # ---------- Milestone 1: Documents ----------
 # How many characters go in one chunk.
@@ -18,7 +18,13 @@ chunk_size = 500
 # Pages to read by showing them to an AI model, for pages where plain text
 # extraction does badly. Write each as "file-name.pdf#page-number", like:
 # pages_to_read_with_model = ["parking-permit-regulations.pdf#1"]
-pages_to_read_with_model = []
+# Previous version (starter), kept for reference:
+# pages_to_read_with_model = []
+# Fix 4: read this page with the model.
+# Why: plain text extraction puts a tab between every word in this PDF, and
+# page 6 holds the appendices (naming conventions, DLP and environment-variable
+# patterns), the most structured content in my documents.
+pages_to_read_with_model = ["Power Platform BestPractices.pdf#6"]
 
 # After changing anything in this section, run: python build_index.py
 
@@ -30,7 +36,7 @@ top_k = 4
 search_mode = "shared_words"
 
 # ---------- The app ----------
-app_title = "Document Assistant"
+app_title = "Knowledge Center"
 max_reply_tokens = 500         # the longest reply allowed, in tokens, unless a call passes its own limit
 max_questions_per_visit = 20   # the most questions one visitor can ask
 
@@ -52,3 +58,15 @@ price_per_million_rerank_tokens = 0.0
 # judge is the chat model: use the same prices as the chat model.
 price_per_million_judge_input_tokens = 0.0
 price_per_million_judge_output_tokens = 0.0
+
+# ---------- Departments ----------
+# New: which documents folder each department answers from. Empty = "coming soon".
+# Why: to add a department later, put its documents in a folder and write the
+# folder name here; no code change needed in the app.
+# Keep this section LAST: in TOML, every line after [departments] belongs to it.
+[departments]
+IT = "documents"
+HR = ""
+Finance = ""
+Operations = ""
+Sales = ""
