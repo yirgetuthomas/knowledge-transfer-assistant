@@ -12,6 +12,7 @@ import streamlit as st
 
 from assistant import answer_question
 from helpers import config, pinecone_calls
+from helpers.shapes import Answer  # New: to build the "coming soon" reply without calling the model
 from pipeline.generate import build_prompt
 
 settings = config.settings
@@ -36,6 +37,26 @@ if problem:
     st.error(problem)
     st.stop()
 
+# ---------- New: which department? ----------
+# Why: each department will have its own knowledge base; only IT is ready today.
+# The departments and their folders are listed in settings.toml under [departments].
+departments = settings.departments
+COMING_SOON = ("The {department} knowledge center is a work in progress and coming soon. "
+               "For now, only IT is available.")
+
+if "department" not in st.session_state:
+    st.chat_message("assistant").write("Welcome! Which department are you joining?")
+    choice = st.pills("Department", list(departments), label_visibility="collapsed")
+    if not choice:
+        st.stop()  # wait until the user picks one
+    st.session_state.department = choice
+    st.rerun()
+
+# New: let the user switch department. That clears the chat and asks again.
+if st.sidebar.button(f"Department: {st.session_state.department} (change)"):
+    st.session_state.clear()
+    st.rerun()
+
 # ---------- This chat's history ----------
 if "turns" not in st.session_state:
     st.session_state.turns = []
@@ -54,10 +75,17 @@ def show_turn(turn):
         st.write(turn["answer"].text)
         if turn["answer"].sources:
             st.caption("Sources: " + ", ".join(place(s) for s in turn["answer"].sources))
-        with st.expander("What the model was given"):
-            for message in build_prompt(turn["question"], turn["chunks"]):
-                st.markdown(f"**{message['role']}**")
-                st.text(message["content"])
+        # Previous version, kept for reference:
+        # with st.expander("What the model was given"):
+        #     for message in build_prompt(turn["question"], turn["chunks"]):
+        #         st.markdown(f"**{message['role']}**")
+        #         st.text(message["content"])
+        # New: only show this when the model was actually called (not for "coming soon").
+        if turn["chunks"]:
+            with st.expander("What the model was given"):
+                for message in build_prompt(turn["question"], turn["chunks"]):
+                    st.markdown(f"**{message['role']}**")
+                    st.text(message["content"])
 
 
 for turn in st.session_state.turns:
@@ -73,8 +101,17 @@ if len(st.session_state.turns) >= settings.max_questions_per_visit:
 question = st.chat_input("Ask a question about the documents")
 if question:
     try:
-        with st.spinner("Searching the documents..."):
-            answer, chunks = answer_question(question)
+        # Previous version, kept for reference:
+        # with st.spinner("Searching the documents..."):
+        #     answer, chunks = answer_question(question)
+        # New: only a department with a documents folder (today: IT) searches and calls the model.
+        # Why: other departments have no documents yet, so any answer would be wrong or invented.
+        department = st.session_state.department
+        if departments[department]:
+            with st.spinner("Searching the documents..."):
+                answer, chunks = answer_question(question)
+        else:
+            answer, chunks = Answer(text=COMING_SOON.format(department=department), covered=False), []
     except (Exception, SystemExit) as error:
         st.chat_message("user").write(question)
         st.error(f"Couldn't get an answer: {error}")

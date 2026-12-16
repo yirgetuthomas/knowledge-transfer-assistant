@@ -1,0 +1,65 @@
+"id","question","expected_answer","answer","said_covered","cited","expected_sources","retrieved","recall","precision","checks","judge","seconds","error"
+"q01","What is a solution?","Solutions are the primary mechanism for Application Lifecycle Management (ALM) in Power Platform.","I couldn't find that in the IT knowledge base.","True","","Power Platform BestPractices.pdf#1","Certification Tracking System App - Run Book.pdf#1; Certification Tracking System App - Run Book.pdf#1; Certification Tracking System App - Run Book.pdf#1; Certification Tracking System App - Run Book.pdf#1","","","phrase_match=fail","","1.4",""
+"q02","What is the difference between managed and unmanaged solutions?","Unmanaged solutions (Development): Editable, used only in development. Managed solutions (Test/UAT/Production): Read-only in target environments","Welcome to the team! It's great to have you with us. To answer your question, the main difference lies in whether they are editable and how they are used across different environments.
+
+According to the **Solution Management** document, here are the specific differences:
+
+*   **Unmanaged solutions (Development):** These are editable and should only be used in development environments. You should export unmanaged solutions for source control.
+*   **Managed solutions (Test/UAT/Production):** These are read-only in target environments. They support layering, upgrades, and clean uninstalls.
+
+As a best practice, always ship managed solutions to Test/User Acceptance Testing (UAT) and Production (Prod), and never build directly in production.","True","","Power Platform BestPractices.pdf#1","Power Platform BestPractices.pdf#1; Power Platform BestPractices.pdf#1; Power Platform BestPractices.pdf#1; Certification Tracking System App - Run Book.pdf#1","","","phrase_match=fail","","1.1",""
+"q03","What is the best practice when deploying a power platform solutions?","Always ship managed to Test/UAT/Prod, never build directly in production. Use patches for hot fixes and roll them into versioned upgrades.","Welcome to the team! When it comes to deploying Power Platform solutions, the golden rule is to never build directly in a production environment.
+
+According to the **Solution Management** document, the best practices are:
+
+*   Always ship managed solutions to Test, User Acceptance Testing (UAT), and Production (Prod).
+*   Never build directly in production.
+*   Use patches for hot fixes.
+*   Roll those patches into versioned upgrades.","True","","Power Platform BestPractices.pdf#1","Power Platform BestPractices.pdf#1; Certification Tracking System App - Run Book.pdf#1; Certification Tracking System App - Run Book.pdf#1; Power Platform BestPractices.pdf#1","","","phrase_match=fail","","1.0",""
+"q04","Do I need a dataverse to deploy CoE Starter Kit?","Dataverse enabled power platform environment is required","I couldn't find that in the IT knowledge base.","True","","Prerequisites for Deploying CoE Starter Kit Using Azure DevOps.pdf#1","Certification Tracking System App - Run Book.pdf#1; Certification Tracking System App - Run Book.pdf#1; Certification Tracking System App - Run Book.pdf#1; Certification Tracking System App - Run Book.pdf#1","","","phrase_match=fail","","0.9",""
+"q05","What does the Certification Update Reminder flow do?","It is a scheduled flow that runs every 12 month and sends a reminder email to users whose record status is still In Progress, with a link to the My Certifications screen so they can update their records.","Welcome to the team! It's great to have you helping us out with the Certification Tracking System.
+
+The **Certification Update Reminder Flow_Production** is a Scheduled flow that sends a reminder email to users so they can update their records.
+
+Based on the documentation, here is how it works:
+* It runs every 12 months.
+* It targets users whose record Status is still “In Progress”.
+* The email includes a link to the app that navigates users directly to the “My Certifications” Screen.
+
+Source: *Certification Tracking System App Components*","True","","Certification Tracking System App - Run Book.pdf#1","Certification Tracking System App - Run Book.pdf#1-2; Certification Tracking System App - Run Book.pdf#1; Certification Tracking System App - Run Book.pdf#1; Certification Tracking System App - Run Book.pdf#1","","","phrase_match=pass","","1.2",""
+"q06","Which screens can a regular user see in the Certification Tracking app?","Regular users only see View My Certification and Add new Certification. Admins see all five screens.","Welcome to the team! Regarding your question about user access, regular users only have access to two specific screens from the home screen.
+
+According to the **Certification Tracking System App** document:
+
+*   View My Certification
+*   Add new Certification","True","","Certification Tracking System App - Run Book.pdf#2","Certification Tracking System App - Run Book.pdf#1; Certification Tracking System App - Run Book.pdf#2; Certification Tracking System App - Run Book.pdf#1; Certification Tracking System App - Run Book.pdf#1","","","phrase_match=pass","","0.6",""
+"q07","How should I name controls in a Canvas App?","Use prefix_type + purpose, for example btn_Submit, gal_Orders, lbl_FirstName.","I couldn't find that in the IT knowledge base.","True","","Power Platform BestPractices.pdf#3","Certification Tracking System App - Run Book.pdf#1; Certification Tracking System App - Run Book.pdf#1; Certification Tracking System App - Run Book.pdf#1; Certification Tracking System App - Run Book.pdf#1","","","phrase_match=fail","","0.8",""
+"q08","How are connectors classified in DLP policies?","Connectors are classified as Business, Non-business, or Blocked. The most restrictive policy applies when multiple policies overlap.","Welcome to the team! I'm happy to help you get up to speed.
+
+I couldn't find that in the IT knowledge base.","True","","Power Platform BestPractices.pdf#5","Certification Tracking System App - Run Book.pdf#1; Power Platform BestPractices.pdf#1; Power Platform BestPractices.pdf#1; Power Platform BestPractices.pdf#5","","","phrase_match=fail","","1.0",""
+"q09","Which SharePoint versions were used in the custom web part environment?","MOSS 2007, SharePoint 2010, 2013 and Office 365.","Welcome to the team! I've looked through the documentation for you.
+
+I couldn't find that in the IT knowledge base. The provided documents do not mention which SharePoint versions were used in the custom web part environment.","True","","source.txt#1","Certification Tracking System App - Run Book.pdf#1; source.txt#1; Certification Tracking System App - Run Book.pdf#1; Certification Tracking System App - Run Book.pdf#1","","","phrase_match=fail","","0.7",""
+"q10","Which navigation locations can Copy-PNPNavigation back up?","TopNavigationBar, Footer, QuickLaunch and SearchNav. The backup is saved to SiteNavigationBackup.xlsx.","I couldn't find that in the IT knowledge base.","True","","Function Copy-PNPNavigation.txt#1","Certification Tracking System App - Run Book.pdf#1; Certification Tracking System App - Run Book.pdf#1; Certification Tracking System App - Run Book.pdf#1; Certification Tracking System App - Run Book.pdf#1-2","","","phrase_match=fail","","0.8",""
+"q11","How do I hide the New and Page details buttons on a SharePoint page?","Use the CSS rule button[name=""New""],button[name=""Page details""] { display: none; }","I couldn't find that in the IT knowledge base.","True","","Customize Page layout code.txt#1","Certification Tracking System App - Run Book.pdf#1; Certification Tracking System App - Run Book.pdf#1; Certification Tracking System App - Run Book.pdf#2; Custom Footer CSS Code.txt#1","","","phrase_match=fail","","0.7",""
+"q13","Which SharePoint list does the server-side web part query?","The Customer list. The results are shown in a GridView.","Welcome to the team! I've looked through the documentation for you.
+
+I couldn't find that in the IT knowledge base. The provided documentation describes the components of the Certification Tracking System App, such as the SharePoint Lists (Back-End) and Power Automate (Middle Tier), but it does not mention a ""server-side web part"" or which list it might query.","True","","Server Side Code.txt#1","Certification Tracking System App - Run Book.pdf#1; Certification Tracking System App - Run Book.pdf#1; Certification Tracking System App - Run Book.pdf#1; Certification Tracking System App - Run Book.pdf#1","","","phrase_match=fail","","1.1",""
+"q14","What is the company's laptop replacement policy?","The documents do not say.","I couldn't find that in the IT knowledge base.","True","","","Power Platform BestPractices.pdf#1; Certification Tracking System App - Run Book.pdf#1; Certification Tracking System App - Run Book.pdf#1; Certification Tracking System App - Run Book.pdf#1","","","phrase_match=fail","","0.6",""
+"q15","What do I need in Azure DevOps before deploying the CoE Starter Kit?","An ADO project with a repo and pipelines, a Power Platform Service Connection (SPN), an Azure AD App Registration (Client ID, Secret, Tenant ID), an Azure DevOps Basic license for users, and Power Platform Build Tools in the pipelines.","Welcome to the team! Before you start deploying the Center of Excellence (CoE) Starter Kit using Azure DevOps (ADO), you need to ensure several specific components are in place.
+
+According to the **Prerequisites for Deploying CoE Starter Kit Using Azure DevOps (Dev → Test → Prod)** document, you will need:
+
+*   **Azure DevOps Requirements:**
+    *   An ADO Project containing a repository and pipelines.
+    *   A Power Platform Service Connection (Service Principal Name/SPN).
+    *   An Azure Active Directory (Azure AD) App Registration, including a Client ID, Secret, and Tenant ID.
+    *   Azure DevOps Basic licenses for users.
+    *   Power Platform Build Tools integrated into your pipelines.
+*   **Identity & Licensing:**
+    *   A Power Platform Admin role or Global Admin.
+    *   Specific licenses: Power Apps Per User (non-trial), Microsoft 365, Power Automate Per User/Flow, and Power BI Pro (plus PPU or Premium Capacity for Data Export).
+    *   An Exchange mailbox.
+*   **Service Account:** Must have the same roles and licenses as the installer identity, plus an Azure AD App Registration.
+*   **M365 Groups:** Power Platform Admin, Power Platform Maker, and Power Platform User groups.
+*   **Environments:** Dataverse enabled, System Administrator role for the installer/service account, configured environment variables, and the Creator Kit installed.","True","","Prerequisites for Deploying CoE Starter Kit Using Azure DevOps.pdf#1","Prerequisites for Deploying CoE Starter Kit Using Azure DevOps.pdf#1; Prerequisites for Deploying CoE Starter Kit Using Azure DevOps.pdf#1; Power Platform BestPractices.pdf#1; Power Platform BestPractices.pdf#1","","","phrase_match=pass","","2.9",""
