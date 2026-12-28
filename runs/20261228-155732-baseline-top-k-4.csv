@@ -1,0 +1,92 @@
+"id","question","expected_answer","answer","said_covered","cited","expected_sources","retrieved","recall","precision","checks","judge","seconds","error"
+"q01","Where should I keep secrets like API keys in a Power Platform solution?","Use secret-type environment variables and connection references instead of hard-coding them, sourced from an enterprise secret store such as Azure Key Vault.","You should use secret-type environment variables for secrets, and where appropriate, source them from enterprise secret stores like Azure Key Vault (AKV). Additionally, you should replace any hard-coded secrets with environment variables and connection references to ensure portable solutions and clean configuration during import.
+
+Key points:
+* Use secret-type variables [Source: Power Platform BestPractices.pdf#2]
+* Source from enterprise secret stores, such as Azure Key Vault (AKV), where appropriate [Source: Power Platform BestPractices.pdf#2]
+* Replace hard-coded secrets with environment variables and connection references [Source: Power Platform BestPractices.pdf#2]","True","Power Platform BestPractices.pdf#2","Power Platform BestPractices.pdf#2","Power Platform BestPractices.pdf#2; Power Platform_Solutions_Doc_Prompt.pdf#1; Power Platform BestPractices.pdf#1; Power Platform BestPractices.pdf#7","1.0","0.25","phrase_match=pass; sources_retrieved=pass; covered_correctly=pass","supported=True; answers_question=True; reason=The answer accurately reflects the information provided in the passages regarding the use of secret-type variables, enterprise secret stores like Azure Key Vault, and the replacement of hard-coded secrets.","2.9",""
+"q02","What types of variables can I use in a Canvas App?","Global variables with Set() across the app, local variables with UpdateContext() per screen, and one-time/inline values with With() for scoped calculations.","In a Canvas App, you can use three main types of variables depending on their scope:
+
+* **Global Variables**: Created using `Set()` and are accessible across the entire app.
+* **Local Variables**: Created using `UpdateContext()` and are specific to a single screen.
+* **One-time/inline Variables**: Created using `With()` for scoped calculations.
+
+Additionally, the naming convention for variables should follow camelCase (for example, `varCurrentUser` or `varIsLoading`).","True","Power Platform BestPractices.pdf#3","Power Platform BestPractices.pdf#3","Power Platform BestPractices.pdf#3; Power Platform BestPractices.pdf#6; Power Platform BestPractices.pdf#2; Power Platform BestPractices.pdf#1","1.0","0.25","phrase_match=pass; sources_retrieved=pass; covered_correctly=pass","supported=True; answers_question=True; reason=The answer accurately reflects all information provided in the passages regarding the types of variables, their functions, and the naming convention.","2.6",""
+"q03","How do I stop a cloud flow from running when it doesn't need to?","Use trigger conditions: filter at the trigger to prevent unnecessary runs, and combine expressions (and/or) so the flow only starts when needed, e.g. only when Status changes to Approved.","To prevent a cloud flow from running unnecessarily, you should apply a filter at the trigger level. This helps reduce request consumption and avoids unnecessary runs.
+
+Key strategies include:
+* Use a Filter at the trigger to constrain flow starts.
+* Combine multiple expressions, such as using 'and/or', to create specific constraints (for example, only starting the flow when a Status changes to Approved).
+
+Source: Power Platform BestPractices.pdf#4","True","Power Platform BestPractices.pdf#4","Power Platform BestPractices.pdf#4","Work Story - SAR.pdf#2; Power Platform BestPractices.pdf#4; Work Story - SAR.pdf#1; Work Story - SAR.pdf#4","1.0","0.25","phrase_match=pass; sources_retrieved=pass; covered_correctly=pass","supported=True; answers_question=True; reason=The answer accurately reflects the information provided in the 'Power Platform BestPractices.pdf#4' passage regarding trigger filters and combining expressions to prevent unnecessary runs.","2.6",""
+"q04","Should I build or edit solutions directly in production?","No. Always ship managed solutions to Test/UAT/Prod and never build directly in production. Use patches for hot fixes and roll them into versioned upgrades.","No, you should never build directly in production. The best practice is to always ship managed solutions to Test/User Acceptance Testing (UAT)/Production environments.
+
+Key points to remember:
+* Always ship managed solutions to Test, UAT, and Production [Source: Power Platform BestPractices.pdf#1].
+* Use Unmanaged solutions (Development) for editing; these are only for use in development environments [Source: Power Platform BestPractices.pdf#1].
+* Use Managed solutions (Test/UAT/Production) as they are read-only in target environments [Source: Power Platform BestPractices.pdf#1].","True","Power Platform BestPractices.pdf#1","Power Platform BestPractices.pdf#1","Power Platform BestPractices.pdf#1; Power Platform BestPractices.pdf#1; Power Platform BestPractices.pdf#2; Power Platform BestPractices.pdf#2","1.0","0.5","phrase_match=pass; sources_retrieved=pass; covered_correctly=pass","supported=True; answers_question=True; reason=The answer accurately reflects the information provided in the passages regarding building in production and the usage of managed vs. unmanaged solutions. All claims are supported by the text.","4.0",""
+"q05","Which Microsoft 365 groups are needed before deploying the CoE Starter Kit?","Power Platform Admin Group, Power Platform Maker Group and Power Platform User Group.","To deploy the CoE Starter Kit, you will need the following M365 Groups:
+
+* Power Platform Admin Group
+* Power Platform User Group
+* Platform Maker Group
+
+(Source: [Prerequisites for Deploying CoE Starter Kit Using Azure DevOps.pdf#1])","True","Prerequisites for Deploying CoE Starter Kit Using Azure DevOps.pdf#1","Prerequisites for Deploying CoE Starter Kit Using Azure DevOps.pdf#1","Prerequisites for Deploying CoE Starter Kit Using Azure DevOps.pdf#1; Power Platform BestPractices.pdf#6; Prerequisites for Deploying CoE Starter Kit Using Azure DevOps.pdf#1; Work Story - SAR.pdf#1","1.0","0.5","phrase_match=pass; sources_retrieved=pass; covered_correctly=pass","supported=True; answers_question=True; reason=The answer correctly identifies the three M365 groups listed in the provided passages (Power Platform Admin Group, Platform Maker Group, and Power Platform User Group) and directly answers the question.","2.6",""
+"q06","What sections should the documentation for a Power Platform solution include?","Solution Overview, Components, Data Model, Business Logic, User Roles & Permissions, Configuration & Environment Details, Maintenance & Troubleshooting, Change History / Versioning, and Additional Notes / References.","I couldn't find that in the knowledge base.","False","","Power Platform_Solutions_Doc_Prompt.pdf#1; Power Platform_Solutions_Doc_Prompt.pdf#2","Power Platform_Solutions_Doc_Prompt.pdf#1; Power Platform BestPractices.pdf#1; Power Platform BestPractices.pdf#2; Power Platform BestPractices.pdf#2","0.5","0.25","phrase_match=fail; sources_retrieved=pass; covered_correctly=fail","supported=False; answers_question=False; reason=The answer states that the information could not be found, but the first passage actually provides a prompt that lists sections for a documentation/runbook (though the list is truncated in the provided text, the answer's claim of absence is incorrect based on the provided context). Regardless, the answer fails to provide the information requested by the question.","6.2",""
+"q07","What columns go in the change history table of a solution runbook?","Version, Date, Author and Summary of Changes.","The change history table in a solution runbook should include the following columns:
+
+* Version
+* Date
+* Author
+* Summary of Changes
+
+Source: Power Platform_Solutions_Doc_Prompt.pdf#2","True","Power Platform_Solutions_Doc_Prompt.pdf#2","Power Platform_Solutions_Doc_Prompt.pdf#2","Power Platform_Solutions_Doc_Prompt.pdf#1; Power Platform_Solutions_Doc_Prompt.pdf#2; Power Platform BestPractices.pdf#7; Databricks GenAI Associate mock exam.pdf#4","1.0","0.25","phrase_match=pass; sources_retrieved=pass; covered_correctly=pass","supported=True; answers_question=True; reason=The answer accurately reflects the columns listed in the second passage for the Change History / Versioning section, and it directly answers the question.","2.6",""
+"q08","How does the UpdateSharingLinks script replace a file's sharing link?","It gets the file as a list item, removes the first existing sharing link, creates a new one with New-PnPSharingLink, then searches Site Pages and all lists and replaces the old link with the new one.","The script replaces a file's sharing link through a multi-step process of retrieving, removing, and recreating the link, then updating all references to it across the site.
+
+Here is the process used:
+1. **Get existing links**: It retrieves the current sharing links for a specific item using `Get-PnPSharingLink` [UpdateSharingLinks copy.txt#1].
+2. **Remove old link**: It deletes the existing link using `Remove-PnPSharingLink` [UpdateSharingLinks copy.txt#1].
+3. **Create new link**: It generates a new link using `New-PnPSharingLink` [UpdateSharingLinks copy.txt#1].
+4. **Search and replace in Site Pages**: It scans Site Pages (specifically the `CanvasContent1` field) and replaces the old link text with the new link [UpdateSharingLinks copy.txt#1].
+5. **Search and replace in all lists**: It iterates through all lists and their text fields to find and replace any remaining instances of the old link [UpdateSharingLinks copy.txt#1].","True","UpdateSharingLinks copy.txt#1","UpdateSharingLinks copy.txt#1","UpdateSharingLinks copy.txt#1; UpdateSharingLinks copy.txt#1; UpdateSharingLinks copy.txt#1; UpdateSharingLinks copy.txt#1","1.0","1.0","phrase_match=pass; sources_retrieved=pass; covered_correctly=pass","supported=True; answers_question=True; reason=The answer accurately summarizes the steps described in the passages, including the specific commands and the search-and-replace logic for Site Pages and lists.","2.8",""
+"q09","How do I hide the left navigation on a SharePoint page?","Use the CSS rule div#spLeftNav { display: none; }.","To hide the left navigation on a SharePoint page, you can use the following CSS code:
+
+```css
+div#spLeftNav { display: none; }
+```
+
+This specific instruction is found in the code snippet provided in the documentation. [Source: Customize Page layout code.txt#1]","True","Customize Page layout code.txt#1","Customize Page layout code.txt#1","Work Story - SAR.pdf#12; Work Story - SAR.pdf#8; Work Story - SAR.pdf#12; Customize Page layout code.txt#1","1.0","0.25","phrase_match=pass; sources_retrieved=pass; covered_correctly=pass","supported=True; answers_question=True; reason=The answer correctly identifies the CSS code used to hide the left navigation as stated in the provided code snippet, and it directly answers the question.","2.4",""
+"q10","Which PowerShell modules does Copy-PNPNavigation need?","ImportExcel and SharePointPnPPowerShellOnline. The function imports them if they are installed and installs them if they are missing.","The `Copy-PNPNavigation` function requires the following PowerShell modules:
+
+* **ImportExcel**: The script checks for this module and will install it using `Install-Module -Name ImportExcel -Force` if it is not available.
+* **SharePointPnPPowerShellOnline**: The script checks for and imports this module if it is available.
+
+```powershell
+if (Get-Module -ListAvailable -Name ImportExcel) {
+        Import-Module -Name ImportExcel
+
+}
+     else {
+         Write-Host ""Installing Excel module..."" -ForegroundColor Yellow
+      Install-Module -Name ImportExcel -Force
+     }
+
+if (Get-Module -ListAvailable -Name SharePointPnPPowerShellOnline) {
+        Import-Module -Name SharePointPnPPowerShellOnline
+```","True","Function Copy-PNPNavigation.txt#1","Function Copy-PNPNavigation.txt#1","Function Copy-PNPNavigation.txt#1; Function Copy-PNPNavigation.txt#1; Work Story - SAR.pdf#8; Work Story - SAR.pdf#8","1.0","0.5","phrase_match=pass; sources_retrieved=pass; covered_correctly=pass","supported=True; answers_question=True; reason=The answer accurately identifies the two modules mentioned in the code snippet provided in the passages and correctly describes how the script handles them. It directly answers the question asked.","2.2",""
+"q11","In an MLflow pyfunc model, where should I load heavy files like a tokenizer?","In load_context, which runs one time when the model loads. predict runs on every request, so heavy loading there slows every call.","You should load heavy objects, such as a tokenizer, in the `load_context` method. This is because `load_context` runs only one time when the model loads, whereas the `predict` method runs on every request. Loading heavy objects in `predict` is considered a common mistake. 
+
+Key points:
+* Use `load_context` for expensive setup or loading artifacts [Databricks GenAI Associate study notes.pdf#6].
+* Avoid loading heavy objects in `predict` to prevent performance issues [Databricks GenAI Associate study notes.pdf#7].","True","Databricks GenAI Associate study notes.pdf#6; Databricks GenAI Associate study notes.pdf#7","Databricks GenAI Associate study notes.pdf#6; Databricks GenAI Associate study notes.pdf#7","Databricks GenAI Associate study notes.pdf#6; Databricks GenAI Associate study notes.pdf#6; Databricks GenAI Associate study notes.pdf#8; Databricks GenAI Associate study notes.pdf#7","1.0","0.75","phrase_match=pass; sources_retrieved=pass; covered_correctly=pass","supported=True; answers_question=True; reason=The answer accurately reflects the information in the passages regarding where to load heavy objects and the behavior of load_context versus predict. However, the claim that loading heavy objects in predict is a mistake to 'prevent performance issues' is an inference; while the passage calls it a 'common mistake', it does not explicitly state the reason is 'to prevent performance issues'.","3.9",""
+"q12","Why shouldn't I use pip_requirements to add mlflow to a pyfunc model?","pip_requirements replaces the detected libraries, so the model loses packages like scikit-learn. Use extra_pip_requirements instead.","You shouldn't use `pip_requirements` to add `mlflow` because it replaces the detected libraries. This causes the model to lose important packages, such as `scikit-learn` [Databricks GenAI Associate study notes.pdf#7]. Instead, you should use `extra_pip_requirements` [Databricks GenAI Associate study notes.pdf#7].","True","Databricks GenAI Associate study notes.pdf#7","Databricks GenAI Associate study notes.pdf#7","Databricks GenAI Associate study notes.pdf#7; Databricks GenAI Associate study notes.pdf#6; Databricks GenAI Associate study notes.pdf#6; Databricks GenAI Associate mock exam.pdf#9","1.0","0.25","phrase_match=pass; sources_retrieved=pass; covered_correctly=pass","supported=True; answers_question=True; reason=The answer accurately reflects the information provided in the first passage regarding the consequences of using pip_requirements and the recommended alternative.","2.6",""
+"q13","How many questions and how much time does the Databricks GenAI Associate exam have?","45 scored questions and a 90-minute time limit.","The Databricks GenAI Associate exam consists of 45 questions and has a time limit of 90 minutes.
+
+* Total questions: 45 [Source: Databricks GenAI Associate mock exam.pdf#1]
+* Time limit: 90 minutes [Source: Databricks GenAI Associate mock exam.pdf#1]","True","Databricks GenAI Associate mock exam.pdf#1","Databricks GenAI Associate mock exam.pdf#1","Databricks GenAI Associate mock exam.pdf#1; Databricks GenAI Associate study notes.pdf#1; Databricks GenAI Associate study notes.pdf#10; Databricks GenAI Associate study notes.pdf#1","1.0","0.25","phrase_match=pass; sources_retrieved=pass; covered_correctly=pass","supported=True; answers_question=True; reason=The answer correctly identifies the number of questions and the time limit as stated in the first passage.","2.3",""
+"q14","What steps were taken when a critical SharePoint document library was accidentally deleted?","Restored the library from deleted content within the retention period, contacted Microsoft Support, assessed the extent of data loss, wrote custom PowerShell scripts for content beyond the retention window, tested the recovered documents, and kept users informed.","To resolve the accidental deletion of a critical SharePoint document library, the following steps were taken:
+
+* **Document Recovery:** Initiated the restoration of deleted documents and libraries using SharePoint Online's built-in recovery features within the retention period. [Source: STORY TOOLBOX.pdf#3]
+* **Contacting Microsoft Support:** Reached out to Microsoft Support by creating a support ticket and providing issue details when standard recovery options were insufficient. [Source: STORY TOOLBOX.pdf#3]
+* **Analysis and Assessment:** Performed a meticulous assessment to catalog the deleted documents and their importance, which helped prioritize the recovery process. [Source: STORY TOOLBOX.pdf#3]","True","STORY TOOLBOX.pdf#3","STORY TOOLBOX.pdf#2; STORY TOOLBOX.pdf#3","STORY TOOLBOX.pdf#2; STORY TOOLBOX.pdf#3; STORY TOOLBOX.pdf#3; STORY TOOLBOX.pdf#3","1.0","1.0","phrase_match=pass; sources_retrieved=pass; covered_correctly=pass","supported=True; answers_question=True; reason=The answer accurately reflects the steps described in the passages (Document Recovery, Contacting Microsoft Support, and Analysis and Assessment) and provides the information requested by the question.","4.8",""
+"q15","How many vacation days do new employees get?","The documents do not say.","I couldn't find that in the knowledge base.","False","","","Work Story - SAR.pdf#7; Work Story - SAR.pdf#8; Work Story - SAR.pdf#1; Databricks GenAI Associate mock exam.pdf#3","","","phrase_match=fail; sources_retrieved=pass; covered_correctly=pass","supported=True; answers_question=True; reason=The answer correctly states that the information is not present in the provided passages, which is the only accurate response given the text provided.","3.7",""
