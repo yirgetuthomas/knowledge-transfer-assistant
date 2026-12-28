@@ -13,6 +13,7 @@ search by meaning, measure it, then add one improvement and measure again.
 from helpers import config
 from helpers.shapes import Chunk
 from pipeline import store
+from pipeline.embed import embed
 
 
 def search(question: str, k: int) -> list[Chunk]:
@@ -51,11 +52,9 @@ def search_by_meaning(question: str, k: int) -> list[Chunk]:
     Two steps: turn the question into a vector, then ask the store for the
     nearest chunks. Look in pipeline/embed.py and pipeline/store.py for the
     two functions you need.
-
-    Starter version: not built yet.
     """
-    raise NotImplementedError('search_by_meaning is not built yet. That is Milestone 2. '
-                              'Set search_mode back to "shared_words" in settings.toml.')
+    question_vector = embed([question])[0]               # step 1: question -> vector
+    return store.search_by_meaning(question_vector, k)   # step 2: nearest k chunks, best first
 
 
 def search_improved(question: str, k: int) -> list[Chunk]:
@@ -77,7 +76,22 @@ def search_improved(question: str, k: int) -> list[Chunk]:
     For a reranker, first add a line to .env that names the model, like
     RERANK_MODEL=qwen/qwen3-reranker-8b. Not every provider has a reranker.
 
-    Starter version: not built yet.
+    Built: hybrid search, merged with Reciprocal Rank Fusion (RRF). Each chunk
+    gets 1 / (60 + rank) from each list it appears in, and those add up.
     """
-    raise NotImplementedError('search_improved is not built yet. That is Milestone 2. '
-                              'Set search_mode back to "shared_words" or "meaning" in settings.toml.')
+    pool = k * 5                                        # look deeper than k in each list
+    by_meaning = search_by_meaning(question, pool)
+    by_keyword = store.search_by_keyword(question, pool)
+
+    RRF_K = 60
+    chunks: dict[str, Chunk] = {}                       # chunk.id -> chunk, each kept once
+    fused: dict[str, float] = {}                        # chunk.id -> combined score
+    for results in (by_meaning, by_keyword):
+        for rank, chunk in enumerate(results, start=1):
+            chunks.setdefault(chunk.id, chunk)
+            fused[chunk.id] = fused.get(chunk.id, 0.0) + 1 / (RRF_K + rank)
+
+    best = sorted(chunks.values(), key=lambda c: fused[c.id], reverse=True)[:k]
+    for chunk in best:
+        chunk.score = fused[chunk.id]                   # higher = better
+    return best

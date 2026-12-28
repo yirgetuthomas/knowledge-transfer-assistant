@@ -1,0 +1,128 @@
+"id","question","expected_answer","answer","said_covered","cited","expected_sources","retrieved","recall","precision","checks","judge","seconds","error"
+"q01","Where should I keep secrets like API keys in a Power Platform solution?","Use secret-type environment variables and connection references instead of hard-coding them, sourced from an enterprise secret store such as Azure Key Vault.","Welcome to the team! It's great to have you onboard. Regarding your question about managing sensitive information, here is the guidance from our documentation.
+
+You should use secret-type environment variables and, whenever possible, source them from enterprise secret stores, such as Azure Key Vault.
+
+According to the **Connection References & Environment Variables** and **Appendix C — Environment Variables (Patterns)** documents, here are the key points for managing secrets:
+
+*   **Replace hard-coded values:** Do not use hard-coded endpoints, URLs, or secrets; replace them with environment variables and connection references to ensure solutions are portable.
+*   **Use specific types:** Use secret-type variables for sensitive data (for example, `ApiKey_CRM` or `WebhookSecret`).
+*   **Centralize management:** Centralize your secrets and prefer using enterprise secret stores.
+
+If you have any more questions as you get settled, just let me know!","True","","Power Platform BestPractices.pdf#2","Power Platform BestPractices.pdf#2; Power Platform BestPractices.pdf#6; Power Platform_Solutions_Doc_Prompt.pdf#1; Power Platform BestPractices.pdf#5-6","","","phrase_match=pass","","4.6",""
+"q02","What types of variables can I use in a Canvas App?","Global variables with Set() across the app, local variables with UpdateContext() per screen, and one-time/inline values with With() for scoped calculations.","Welcome to the team! In a Canvas App, you can use three main types of variables depending on how long you need the data to last and where you need to access it.
+
+According to the **Power Apps — Canvas Apps Overview** document, the types are:
+
+* **Global**: Used across the entire app via the `Set()` function.
+* **Local**: Used per individual screen via the `UpdateContext()` function.
+* **One-time/inline**: Used for scoped calculations via the `With()` function.","True","","Power Platform BestPractices.pdf#3","Power Platform BestPractices.pdf#3; Power Platform BestPractices.pdf#3; Power Platform BestPractices.pdf#6; Work Story - SAR.pdf#2","","","phrase_match=pass","","1.7",""
+"q03","How do I stop a cloud flow from running when it doesn't need to?","Use trigger conditions: filter at the trigger to prevent unnecessary runs, and combine expressions (and/or) so the flow only starts when needed, e.g. only when Status changes to Approved.","Welcome to the team! To stop a cloud flow from running unnecessarily, you should use filters at the trigger level.
+
+According to the **Trigger Conditions** section of the documentation:
+
+*   **Filter at the trigger:** This helps prevent unnecessary runs and reduces request consumption.
+*   **Combine expressions:** Use ""and/or"" logic to constrain when a flow starts (for example, setting it to only run when a Status changes to Approved).","True","","Power Platform BestPractices.pdf#4","Power Platform BestPractices.pdf#4; Power Platform BestPractices.pdf#4; Work Story - SAR.pdf#2; Power Platform BestPractices.pdf#5","","","phrase_match=pass","","1.1",""
+"q04","Should I build or edit solutions directly in production?","No. Always ship managed solutions to Test/UAT/Prod and never build directly in production. Use patches for hot fixes and roll them into versioned upgrades.","No, you should never build directly in production.
+
+According to the **Best practices** section, you should always ship managed solutions to Test, User Acceptance Testing (UAT), and Production (Prod), rather than building in the production environment.
+
+Here are the key points regarding solution deployment from the **Best practices** and **Environment Strategy** documents:
+
+*   **Deployment rule:** Always ship managed to Test/UAT/Prod (Best practices).
+*   **Development:** Use unmanaged solutions in the development environment (Environment Strategy).
+*   **Production:** Use managed solutions in production, which requires strict change control (Environment Strategy).
+*   **Hot fixes:** Use patches for hot fixes and roll them into versioned upgrades (Best practices).","True","","Power Platform BestPractices.pdf#1","Power Platform BestPractices.pdf#1; Power Platform BestPractices.pdf#1; Power Platform BestPractices.pdf#2; Power Platform BestPractices.pdf#2","","","phrase_match=pass","","4.2",""
+"q05","Which Microsoft 365 groups are needed before deploying the CoE Starter Kit?","Power Platform Admin Group, Power Platform Maker Group and Power Platform User Group.","Welcome to the team! To get the Center of Excellence (CoE) Starter Kit deployed, you will need to ensure specific Microsoft 365 (M365) groups are in place.
+
+According to the **Identity & Licensing** section of the documentation, you need the following M365 groups:
+
+*   Power Platform Admin Group
+*   Power Platform Maker Group
+*   Power Platform User Group","True","","Prerequisites for Deploying CoE Starter Kit Using Azure DevOps.pdf#1","Prerequisites for Deploying CoE Starter Kit Using Azure DevOps.pdf#1; Prerequisites for Deploying CoE Starter Kit Using Azure DevOps.pdf#1; Power Platform BestPractices.pdf#6; Power Platform BestPractices.pdf#4","","","phrase_match=pass","","1.5",""
+"q06","What sections should the documentation for a Power Platform solution include?","Solution Overview, Components, Data Model, Business Logic, User Roles & Permissions, Configuration & Environment Details, Maintenance & Troubleshooting, Change History / Versioning, and Additional Notes / References.","Welcome to the team! It's great to have you onboard. Based on our documentation, a professional documentation or runbook for a Power Platform solution should include the following sections:
+
+**Documentation Sections**
+
+*   **Scope:** This covers Power Platform best practices including Application Lifecycle Management (ALM), environments and governance, Canvas Apps, cloud flows, and security/compliance controls.
+*   **Solution Overview:** This section must include:
+    *   The purpose and the business problem being addressed.
+    *   A high-level description of components (such as Canvas Apps, Model-driven Apps, Power Automate Flows, Dataverse tables, and Connectors).
+    *   A textual architecture diagram or workflow overview.
+*   **Components:** A detailed section where each component is documented in a table containing: Component Name, Type, Description, Input, Output, Key Actions, and Notes.
+*   **Conclusion:** A closing statement regarding the delivery of secure, performant, and supportable solutions.
+
+Source: *Scope* (specifically the ""Scope"" and ""Solution Overview"" sections).","True","","Power Platform_Solutions_Doc_Prompt.pdf#1; Power Platform_Solutions_Doc_Prompt.pdf#2","Power Platform_Solutions_Doc_Prompt.pdf#1; Power Platform BestPractices.pdf#1; Power Platform_Solutions_Doc_Prompt.pdf#1; Power Platform BestPractices.pdf#7","","","phrase_match=fail","","2.3",""
+"q07","What columns go in the change history table of a solution runbook?","Version, Date, Author and Summary of Changes.","I couldn't find that in the IT knowledge base.","True","","Power Platform_Solutions_Doc_Prompt.pdf#2","Power Platform_Solutions_Doc_Prompt.pdf#1; Databricks GenAI Associate study notes.pdf#5; Power Platform BestPractices.pdf#1; Power Platform BestPractices.pdf#7","","","phrase_match=fail","","2.0",""
+"q08","How does the UpdateSharingLinks script replace a file's sharing link?","It gets the file as a list item, removes the first existing sharing link, creates a new one with New-PnPSharingLink, then searches Site Pages and all lists and replaces the old link with the new one.","Welcome to the team! Based on the script provided, the process for replacing a file's sharing link involves several specific steps.
+
+The script replaces a file's sharing link by identifying an existing link, removing it, creating a new one, and then searching through Site Pages and all lists to update any references to the old link.
+
+Here is the step-by-step breakdown:
+
+* **Step 2:** Get existing sharing links using `Get-PnPSharingLink`.
+* **Step 3:** Remove the old link using `Remove-PnPSharingLink`.
+* **Step 4:** Create a new sharing link using `New-PnPSharingLink`.
+* **Step 5:** Search and replace the old link within Site Pages by checking the `CanvasContent1` field.
+* **Step 6:** Search and replace the old link in all lists by checking all string-based text fields.
+
+Source: Provided script snippets.","True","","UpdateSharingLinks copy.txt#1","UpdateSharingLinks copy.txt#1; UpdateSharingLinks copy.txt#1; UpdateSharingLinks copy.txt#1; UpdateSharingLinks copy.txt#1","","","phrase_match=pass","","1.9",""
+"q09","How do I hide the left navigation on a SharePoint page?","Use the CSS rule div#spLeftNav { display: none; }.","Welcome to the team! To hide the left navigation on a SharePoint page, you need to use specific CSS (Cascading Style Sheets) to set the display property to none.
+
+According to the provided documentation, you can achieve this using the following code:
+
+```css
+div#spLeftNav { display: none; }
+```
+
+**Key Details:**
+*   The documentation also mentions that several other elements can be hidden using similar methods, such as the menu, navigation, footer, and script.
+*   For example, the code `div#SuiteNavPlaceholder {display: none;}` is used to hide the navigation placeholder.
+
+(Source: Provided code snippets and layout instructions)","True","","Customize Page layout code.txt#1","Customize Page layout code.txt#1; Customize Page layout code.txt#1; Databricks GenAI Associate study notes.pdf#17; Work Story - SAR.pdf#12","","","phrase_match=pass","","2.7",""
+"q10","Which PowerShell modules does Copy-PNPNavigation need?","ImportExcel and SharePointPnPPowerShellOnline. The function imports them if they are installed and installs them if they are missing.","Welcome to the team! Glad to have you helping us out with these scripts.
+
+To run the `Copy-PNPNavigation` function, the script requires the following PowerShell modules:
+
+*   **ImportExcel**: This is used for handling Excel files.
+*   **SharePointPnPPowerShellOnline**: This is used for SharePoint PnP (Patterns and Practices) Online operations.
+
+The script is designed to check if these are already available on your system; if they aren't, it will attempt to install them automatically using the `Install-Module` command.
+
+I found this information directly within the code snippet provided.","True","","Function Copy-PNPNavigation.txt#1","Function Copy-PNPNavigation.txt#1; Function Copy-PNPNavigation.txt#1; Function Copy-PNPNavigation.txt#1; Function Copy-PNPNavigation.txt#1","","","phrase_match=pass","","2.4",""
+"q11","In an MLflow pyfunc model, where should I load heavy files like a tokenizer?","In load_context, which runs one time when the model loads. predict runs on every request, so heavy loading there slows every call.","Welcome to the team! Since you're looking into setting up custom models, here is the answer regarding where to handle those heavy files.
+
+You should load heavy files, such as a tokenizer, within the `load_context` method.
+
+According to the ""Exam objective"" document, here is why:
+*   **`load_context`**: This method runs only one time when the model loads, which is where you should put expensive setup or load artifacts.
+*   **`predict`**: In contrast, this method runs on every single request.
+
+By using `load_context` for your tokenizer, you ensure the heavy lifting is done only once during initialization rather than repeating it for every prediction.","True","","Databricks GenAI Associate study notes.pdf#6; Databricks GenAI Associate study notes.pdf#7","Databricks GenAI Associate study notes.pdf#8; Databricks GenAI Associate study notes.pdf#6; Databricks GenAI Associate study notes.pdf#6; Databricks GenAI Associate study notes.pdf#9","","","phrase_match=pass","","1.8",""
+"q12","Why shouldn't I use pip_requirements to add mlflow to a pyfunc model?","pip_requirements replaces the detected libraries, so the model loses packages like scikit-learn. Use extra_pip_requirements instead.","Hey there! Welcome to the team. Don't worry, we all make these mistakes when we're first starting out with MLflow.
+
+You shouldn't use `pip_requirements` to add `mlflow` because it replaces the libraries that were already detected, which causes the model to lose essential packages like `scikit-learn`. Instead, you should use `extra_pip_requirements`.
+
+**Key Points:**
+* Using `pip_requirements` replaces detected libraries (Source: Common mistakes).
+* This can cause the model to lose necessary packages such as `scikit-learn` (Source: Common mistakes).
+* The correct approach is to use `extra_pip_requirements` (Source: Common mistakes).","True","","Databricks GenAI Associate study notes.pdf#7","Databricks GenAI Associate study notes.pdf#7; Databricks GenAI Associate study notes.pdf#6; Databricks GenAI Associate study notes.pdf#6; Databricks GenAI Associate study notes.pdf#7","","","phrase_match=pass","","1.7",""
+"q13","How many questions and how much time does the Databricks GenAI Associate exam have?","45 scored questions and a 90-minute time limit.","Welcome to the team! Glad to have you onboard. Regarding your question about the Databricks GenAI Associate exam, here are the details:
+
+The exam consists of 45 questions and has a time limit of 90 minutes.
+
+**Exam Details:**
+*   **Total Questions:** 45
+*   **Time Limit:** 90 minutes
+
+Source: Databricks GenAI Associate mock exam","True","","Databricks GenAI Associate mock exam.pdf#1","Databricks GenAI Associate mock exam.pdf#1; Databricks GenAI Associate study notes.pdf#1; Databricks GenAI Associate mock exam.pdf#1; Databricks GenAI Associate study notes.pdf#18","","","phrase_match=pass","","2.5",""
+"q14","What steps were taken when a critical SharePoint document library was accidentally deleted?","Restored the library from deleted content within the retention period, contacted Microsoft Support, assessed the extent of data loss, wrote custom PowerShell scripts for content beyond the retention window, tested the recovered documents, and kept users informed.","Welcome to the team! Dealing with accidental deletions can be stressful, but here is exactly how that situation was handled to resolve the issue.
+
+To restore the critical SharePoint document library, the following steps were taken:
+
+*   **Document Recovery:** The process was initiated to restore deleted documents and libraries using SharePoint Online's built-in features to recover content within the retention period. Efforts were made to identify retention settings and recover the library.
+*   **Contacting Microsoft Support:** When standard recovery options were insufficient, a support ticket was created and provided to Microsoft Support.
+*   **Analysis and Assessment:** The extent of the data loss was assessed by cataloging the deleted documents and their importance to projects to prioritize the recovery.
+
+Source: Scenario: Restoring Critical Data After SharePoint Online Data Loss","True","","STORY TOOLBOX.pdf#2; STORY TOOLBOX.pdf#3","STORY TOOLBOX.pdf#3; STORY TOOLBOX.pdf#3; STORY TOOLBOX.pdf#2; STORY TOOLBOX.pdf#3","","","phrase_match=pass","","2.2",""
+"q15","How many vacation days do new employees get?","The documents do not say.","I couldn't find that in the IT knowledge base.","True","","","Work Story - SAR.pdf#7; Work Story - SAR.pdf#8; Work Story - SAR.pdf#7; Work Story - SAR.pdf#1","","","phrase_match=fail","","1.4",""

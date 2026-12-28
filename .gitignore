@@ -10,3 +10,7 @@ __pycache__/
 
 # results.csv and the runs folder are NOT ignored on purpose.
 # They are part of what you submit.
+
+# Previous version (static/ held only copies, so it was ignored):
+# static/
+# Why changed: the documents now live in static/documents and are pushed to GitHub.

@@ -1,0 +1,62 @@
+
+# Connect to SharePoint Online
+Connect-PnPOnline -Url "https://yourtenant.sharepoint.com/sites/yoursite" -Interactive
+
+# Variables
+$ItemUrl = "https://yourtenant.sharepoint.com/sites/yoursite/Shared%20Documents/YourFile.docx"
+$LinkType = "View" # Options: View | Edit
+$Scope = "Anonymous" # Options: Anonymous | Organization
+$SitePagesLibrary = "Site Pages"
+
+# STEP 1: Get the list item
+$item = Get-PnPFile -Url $ItemUrl -AsListItem
+
+# STEP 2: Get existing sharing links
+$existingLinks = Get-PnPSharingLink -Identity $item.Id -List "Documents"
+if ($existingLinks.Count -eq 0) {
+    Write-Host "No existing sharing links found."
+    exit
+}
+
+# Assume first link is the one to replace
+$oldLink = $existingLinks[0].Link
+Write-Host "Old link: $oldLink"
+
+# STEP 3: Remove old link
+Remove-PnPSharingLink -Identity $item.Id -List "Documents" -LinkId $existingLinks[0].Id -Force
+Write-Host "Old link removed."
+
+# STEP 4: Create new sharing link
+$newLinkObj = New-PnPSharingLink -Identity $item.Id -List "Documents" -Type $LinkType -Scope $Scope
+$newLink = $newLinkObj.Link
+Write-Host "New link created: $newLink"
+
+# STEP 5: Search and replace old link in Site Pages
+Write-Host "Searching Site Pages for old link..."
+$pages = Get-PnPListItem -List $SitePagesLibrary -PageSize 1000
+foreach ($page in $pages) {
+    $content = $page.FieldValues["CanvasContent1"]
+    if ($content -like "*$oldLink*") {
+        $updatedContent = $content -replace [Regex]::Escape($oldLink), $newLink
+        Set-PnPListItem -List $SitePagesLibrary -Identity $page.Id -Values @{"CanvasContent1" = $updatedContent}
+        Write-Host "Updated page: $($page.FieldValues['FileLeafRef'])"
+    }
+}
+
+# STEP 6: Search and replace in all lists (text fields)
+Write-Host "Searching all lists for old link..."
+$lists = Get-PnPList
+foreach ($list in $lists) {
+    $items = Get-PnPListItem -List $list.Title -PageSize 500
+    foreach ($item in $items) {
+        foreach ($field in $item.FieldValues.Keys) {
+            if ($item.FieldValues[$field] -is [string] -and $item.FieldValues[$field] -like "*$oldLink*") {
+                $newValue = $item.FieldValues[$field] -replace [Regex]::Escape($oldLink), $newLink
+                Set-PnPListItem -List $list.Title -Identity $item.Id -Values @{$field = $newValue}
+                Write-Host "Updated $field in $list.Title (Item ID: $($item.Id))"
+            }
+        }
+    }
+}
+
+Write-Host "Process completed. Old link replaced with new link everywhere possible."

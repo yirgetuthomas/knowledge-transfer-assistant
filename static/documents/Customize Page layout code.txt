@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+
+
+<html lang="en">
+
+
+<head>
+    
+         
+    <meta charset="UTF-8">
+ 
+         
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+         
+    <title>Document</title>
+    
+         
+    <style type="text/css">
+       
+      
+   button[name="New"],button[name="Page details"]
+{
+    display: none;
+}
+             
+  [data-automation-id="sp-socialbar"] {
+    display:none!important;
+    height:0px !important;
+}
+  
+[data-sp-feature-instance-id="_Comments"]>div:first-child {
+    min-height:0px;
+}
+
+  [data-sp-feature-instance-id="_Comments"]:before { 
+height:0px !important;
+}
+        
+             
+     
+     div#SuiteNavPlaceholder {display: none;}                  
+                        
+     div#spLeftNav { display: none; }
+             
+     div.headerRow-45 { display: none;}
+             
+             
+ 
+             
+        
+   </style>
+
+
+</head>
+
+
+<body>
+    
+   
+  
+ 
+
+
+</body>
+
+
+</html>

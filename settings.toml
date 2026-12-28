@@ -8,7 +8,10 @@
 # The starter uses the sample documents. When your own are ready, put them
 # in the documents folder, write your questions in questions.csv, and
 # change these two lines to "documents" and "questions.csv".
-documents_folder = "documents"
+# Previous version: documents_folder = "documents"
+# Why changed: Streamlit only serves files from static/, so the documents live there
+# and the sources under each answer can open them at the cited page.
+documents_folder = "static/documents"
 questions_file = "questions.csv"
 
 # ---------- Milestone 1: Documents ----------
@@ -33,7 +36,7 @@ pages_to_read_with_model = ["Power Platform BestPractices.pdf#6"]
 top_k = 4
 
 # Which search to use: "shared_words", "meaning" or "improved".
-search_mode = "shared_words"
+search_mode = "improved"
 
 # ---------- The app ----------
 app_title = "Knowledge Center"
@@ -65,8 +68,9 @@ price_per_million_judge_output_tokens = 0.0
 # folder name here; no code change needed in the app.
 # Keep this section LAST: in TOML, every line after [departments] belongs to it.
 [departments]
-IT = "documents"
+IT = "static/documents"   # previous version: IT = "documents"
 HR = ""
 Finance = ""
 Operations = ""
 Sales = ""
+"Research & Development" = ""   # new: no documents yet, so it shows "Coming soon"

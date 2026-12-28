@@ -1,0 +1,5 @@
+# Streamlit settings for this app.
+[server]
+# Serve files from the static/ folder, so the sources under each answer can
+# open the document at the cited page (the app copies documents/ into static/docs).
+enableStaticServing = true

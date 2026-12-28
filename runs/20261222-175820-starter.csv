@@ -1,0 +1,69 @@
+"id","question","expected_answer","answer","said_covered","cited","expected_sources","retrieved","recall","precision","checks","judge","seconds","error"
+"q01","Where should I keep secrets like API keys in a Power Platform solution?","Use secret-type environment variables and connection references instead of hard-coding them, sourced from an enterprise secret store such as Azure Key Vault.","Welcome to the team! To keep our solutions portable and secure, you should avoid hard-coding any sensitive information.
+
+For Power Platform solutions, you should handle secrets as follows:
+
+*   Replace hard-coded secrets with environment variables and connection references.
+*   Secrets should use secret-type variables.
+*   Where appropriate, secrets should be sourced from enterprise secret stores, such as Azure Key Vault (AKV).
+
+Source: Connection References & Environment Variables","True","","Power Platform BestPractices.pdf#2","Power Platform BestPractices.pdf#2; Databricks GenAI Associate mock exam.pdf#3; Databricks GenAI Associate mock exam.pdf#7; Databricks GenAI Associate study notes.pdf#7","","","phrase_match=pass","","1.9",""
+"q02","What types of variables can I use in a Canvas App?","Global variables with Set() across the app, local variables with UpdateContext() per screen, and one-time/inline values with With() for scoped calculations.","I couldn't find that in the IT knowledge base.","True","","Power Platform BestPractices.pdf#3","Databricks GenAI Associate mock exam.pdf#11; Databricks GenAI Associate mock exam.pdf#8; Databricks GenAI Associate study notes.pdf#12; Databricks GenAI Associate study notes.pdf#8","","","phrase_match=fail","","0.7",""
+"q03","How do I stop a cloud flow from running when it doesn't need to?","Use trigger conditions: filter at the trigger to prevent unnecessary runs, and combine expressions (and/or) so the flow only starts when needed, e.g. only when Status changes to Approved.","I couldn't find that in the IT knowledge base.","True","","Power Platform BestPractices.pdf#4","Databricks GenAI Associate study notes.pdf#10; Databricks GenAI Associate study notes.pdf#11; Databricks GenAI Associate study notes.pdf#15; Databricks GenAI Associate study notes.pdf#15","","","phrase_match=fail","","0.6",""
+"q04","Should I build or edit solutions directly in production?","No. Always ship managed solutions to Test/UAT/Prod and never build directly in production. Use patches for hot fixes and roll them into versioned upgrades.","No, you should never build directly in production.
+
+According to the **Best practices** section, you should always follow these guidelines:
+* Always ship managed solutions to Test, User Acceptance Testing (UAT), or Production (Prod).
+* Use patches for hot fixes.
+* Roll patches into versioned upgrades.","True","","Power Platform BestPractices.pdf#1","Power Platform BestPractices.pdf#2; Databricks GenAI Associate mock exam.pdf#7; Databricks GenAI Associate study notes.pdf#15; Power Platform BestPractices.pdf#1","","","phrase_match=pass","","1.2",""
+"q05","Which Microsoft 365 groups are needed before deploying the CoE Starter Kit?","Power Platform Admin Group, Power Platform Maker Group and Power Platform User Group.","Welcome to the team! Glad to have you with us.
+
+To deploy the CoE (Center of Excellence) Starter Kit, you will need the following Microsoft 365 groups:
+
+*   Power Platform Admin Group
+*   Power
+
+According to the document ""Prerequisites for Deploying CoE Starter Kit Using Azure DevOps (Dev → Test → Prod),"" these groups must be ready under the M365 Groups section.","True","","Prerequisites for Deploying CoE Starter Kit Using Azure DevOps.pdf#1","Work Story - SAR.pdf#1; Databricks GenAI Associate mock exam.pdf#2; Databricks GenAI Associate mock exam.pdf#7; Prerequisites for Deploying CoE Starter Kit Using Azure DevOps.pdf#1","","","phrase_match=fail","","1.1",""
+"q06","What sections should the documentation for a Power Platform solution include?","Solution Overview, Components, Data Model, Business Logic, User Roles & Permissions, Configuration & Environment Details, Maintenance & Troubleshooting, Change History / Versioning, and Additional Notes / References.","Welcome to the team! I'm happy to help you get settled. 
+
+Regarding your question, I couldn't find that in the IT knowledge base. While the provided documents mention the scope of Power Platform best practices—including Application Lifecycle Management (ALM), environments and governance, Power Apps Canvas Apps, Power Automate cloud flows, and supporting security and compliance controls—they do not list the specific sections required for a Power Platform solution documentation or runbook.","True","","Power Platform_Solutions_Doc_Prompt.pdf#1; Power Platform_Solutions_Doc_Prompt.pdf#2","Power Platform_Solutions_Doc_Prompt.pdf#1; Power Platform BestPractices.pdf#1; Databricks GenAI Associate mock exam.pdf#10; Databricks GenAI Associate mock exam.pdf#6","","","phrase_match=fail","","0.9",""
+"q07","What columns go in the change history table of a solution runbook?","Version, Date, Author and Summary of Changes.","Welcome to the team! It's great to have you with us. Based on the documentation provided, here is what you need to include in that table.
+
+The change history table for a solution runbook must include the following columns:
+
+*   Version
+*   Date
+*   Author
+*   Summary of Changes
+
+Source: 8. Change History / Versioning","True","","Power Platform_Solutions_Doc_Prompt.pdf#2","Power Platform_Solutions_Doc_Prompt.pdf#2; Databricks GenAI Associate mock exam.pdf#4; Databricks GenAI Associate mock exam.pdf#7; Databricks GenAI Associate study notes.pdf#12","","","phrase_match=pass","","1.3",""
+"q08","How does the UpdateSharingLinks script replace a file's sharing link?","It gets the file as a list item, removes the first existing sharing link, creates a new one with New-PnPSharingLink, then searches Site Pages and all lists and replaces the old link with the new one.","I couldn't find that in the IT knowledge base.","True","","UpdateSharingLinks copy.txt#1","STORY TOOLBOX.pdf#7; Databricks GenAI Associate mock exam.pdf#7; Databricks GenAI Associate study notes.pdf#1; Databricks GenAI Associate study notes.pdf#1","","","phrase_match=fail","","0.5",""
+"q09","How do I hide the left navigation on a SharePoint page?","Use the CSS rule div#spLeftNav { display: none; }.","I couldn't find that in the IT knowledge base.","True","","Customize Page layout code.txt#1","Databricks GenAI Associate study notes.pdf#12; STORY TOOLBOX.pdf#4; STORY TOOLBOX.pdf#8; Databricks GenAI Associate mock exam.pdf#7","","","phrase_match=fail","","0.5",""
+"q10","Which PowerShell modules does Copy-PNPNavigation need?","ImportExcel and SharePointPnPPowerShellOnline. The function imports them if they are installed and installs them if they are missing.","I couldn't find that in the IT knowledge base.","True","","Function Copy-PNPNavigation.txt#1","Databricks GenAI Associate study notes.pdf#10; Work Story - SAR.pdf#8; Databricks GenAI Associate mock exam.pdf#1; Databricks GenAI Associate mock exam.pdf#10","","","phrase_match=fail","","0.7",""
+"q11","In an MLflow pyfunc model, where should I load heavy files like a tokenizer?","In load_context, which runs one time when the model loads. predict runs on every request, so heavy loading there slows every call.","Welcome to the team! Glad to have you onboard.
+
+You should load heavy objects, such as a tokenizer, in `load_context` rather than in `predict`. This is because `load_context` runs only once, whereas `predict` runs for every request.
+
+According to the documentation:
+*   **Load heavy objects in load_context:** Load them in `load_context`, which runs once (source).
+
+*Source: Common mistakes*","True","","Databricks GenAI Associate study notes.pdf#6; Databricks GenAI Associate study notes.pdf#7","Databricks GenAI Associate study notes.pdf#6; Databricks GenAI Associate study notes.pdf#7; Databricks GenAI Associate study notes.pdf#8; Databricks GenAI Associate mock exam.pdf#2","","","phrase_match=pass","","1.2",""
+"q12","Why shouldn't I use pip_requirements to add mlflow to a pyfunc model?","pip_requirements replaces the detected libraries, so the model loses packages like scikit-learn. Use extra_pip_requirements instead.","Welcome to the team! It's great to have you on board. Regarding your question about the `pyfunc` models, here is the breakdown based on our documentation.
+
+You should not use `pip_requirements` to add MLflow because it replaces the detected libraries. This causes the model to lose other necessary packages, such as scikit-learn. Instead, you should use `extra_pip_requirements`.
+
+**Key Points:**
+*   Using `pip_requirements` replaces detected libraries rather than appending to them (Source: Common mistakes).
+*   The consequence is that the model loses essential packages like scikit-learn (Source: Common mistakes).
+*   The recommended alternative is to use `extra_pip_requirements` (Source: Common mistakes).","True","","Databricks GenAI Associate study notes.pdf#7","Databricks GenAI Associate study notes.pdf#7; Databricks GenAI Associate mock exam.pdf#9; Databricks GenAI Associate study notes.pdf#7; Databricks GenAI Associate study notes.pdf#8","","","phrase_match=pass","","1.4",""
+"q13","How many questions and how much time does the Databricks GenAI Associate exam have?","45 scored questions and a 90-minute time limit.","Welcome to the team! Here is the information regarding the exam structure based on our documentation:
+
+The Databricks GenAI Associate exam consists of 45 questions and has a time limit of 90 minutes.
+
+According to the **Databricks GenAI Associate mock exam** document:
+*   **Question count:** 45 questions (the same number as the real exam).
+*   **Time limit:** 90 minutes.","True","","Databricks GenAI Associate mock exam.pdf#1","Databricks GenAI Associate mock exam.pdf#1; Databricks GenAI Associate study notes.pdf#1; Databricks GenAI Associate study notes.pdf#1; Databricks GenAI Associate study notes.pdf#14","","","phrase_match=pass","","0.7",""
+"q14","What steps were taken when a critical SharePoint document library was accidentally deleted?","Restored the library from deleted content within the retention period, contacted Microsoft Support, assessed the extent of data loss, wrote custom PowerShell scripts for content beyond the retention window, tested the recovered documents, and kept users informed.","I'm sorry, but I couldn't find that in the IT knowledge base. 
+
+The provided documentation discusses a technical glitch during a data migration and the implementation of JSON-based automation for document types, but it does not contain information regarding the specific steps taken to recover or restore a library after accidental deletion.","True","","STORY TOOLBOX.pdf#2; STORY TOOLBOX.pdf#3","STORY TOOLBOX.pdf#2; STORY TOOLBOX.pdf#5; Work Story - SAR.pdf#4; Work Story - SAR.pdf#4","","","phrase_match=fail","","0.6",""
+"q15","How many vacation days do new employees get?","The documents do not say.","I couldn't find that in the IT knowledge base.","True","","","Work Story - SAR.pdf#3; Databricks GenAI Associate study notes.pdf#12; STORY TOOLBOX.pdf#1; STORY TOOLBOX.pdf#2","","","phrase_match=fail","","0.5",""
