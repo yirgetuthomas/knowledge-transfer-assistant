@@ -21,8 +21,6 @@ built myself:
 
 ## Try it
 
-<!-- Previous version: The app isn't online yet. Until then, run it yourself with the steps below. -->
-<!-- Why changed: the app is now live on Streamlit Community Cloud. -->
 Try it online: https://knowledge-transfer-assistant.streamlit.app/
 
 The source links under each answer open the document only when you run the app
