@@ -16,7 +16,10 @@ import streamlit as st
 from assistant import answer_question
 from helpers import config, pinecone_calls
 from helpers.shapes import Answer  # to build the "coming soon" reply without calling the model
-from pipeline.generate import build_prompt
+# Previous version: from pipeline.generate import build_prompt
+# Why changed: small talk is answered directly (generate_answer with no passages),
+# after is_small_talk decides that no search is needed.
+from pipeline.generate import build_prompt, generate_answer, is_small_talk
 
 settings = config.settings
 
@@ -176,12 +179,26 @@ def show_turn(turn):
             # Previous version: st.caption("📄 Sources: " + " · ".join(place(s) for s in turn["answer"].sources))
             # Why changed: each source is now a link that opens the document at the cited page.
             st.caption("📄 Sources: " + " · ".join(link(s) for s in turn["answer"].sources))
-        # Only shown when the model was actually called (not for "coming soon").
-        if turn["chunks"]:
+        # Previous version, kept for reference:
+        # # Only shown when the model was actually called (not for "coming soon").
+        # if turn["chunks"]:
+        #     with st.expander("What the model was given"):
+        #         for message in build_prompt(turn["question"], turn["chunks"]):
+        #             st.markdown(f"**{message['role']}**")
+        #             st.text(message["content"])
+        # Why changed: the question was buried at the end, after the passages.
+        # Tabs show it next to the system prompt; no Passages tab when nothing was searched.
+        # Shown whenever the model answered (not for "coming soon"), including small talk.
+        if turn.get("called_model", bool(turn["chunks"])):
             with st.expander("What the model was given"):
-                for message in build_prompt(turn["question"], turn["chunks"]):
-                    st.markdown(f"**{message['role']}**")
-                    st.text(message["content"])
+                system, user = build_prompt(turn["question"], turn["chunks"])
+                names = ["System prompt", "Question"] + (["Passages"] if turn["chunks"] else [])
+                tabs = st.tabs(names)
+                tabs[0].text(system["content"])
+                tabs[1].text(turn["question"])
+                if turn["chunks"]:
+                    # The passages exactly as sent: the user message without the question at its end.
+                    tabs[2].text(user["content"].removesuffix(turn["question"]).rstrip())
 
 
 # New: the welcome is always the first message, so it appears once per chat, not in every answer.
@@ -203,15 +220,28 @@ if question:
     try:
         # Only a department with a documents folder (today: IT) searches and calls the model.
         # Other departments have no documents yet, so any answer would be wrong or invented.
+        # Previous version, kept for reference:
+        # if ready:
+        #     with st.spinner("Searching the documents..."):
+        #         answer, chunks = answer_question(question)
+        # Why changed: small talk ("hi", "thanks") ran a search for nothing and showed
+        # unrelated passages. Now only real questions search the knowledge base.
         if ready:
-            with st.spinner("Searching the documents..."):
-                answer, chunks = answer_question(question)
+            if is_small_talk(question):
+                with st.spinner("Thinking..."):
+                    answer, chunks = generate_answer(question, []), []
+            else:
+                with st.spinner("Searching the documents..."):
+                    answer, chunks = answer_question(question)
         else:
             answer, chunks = Answer(text=COMING_SOON.format(department=department), covered=False), []
     except (Exception, SystemExit) as error:
         st.chat_message("user").write(question)
         st.error(f"Couldn't get an answer: {error}")
         st.stop()
-    turn = {"question": question, "answer": answer, "chunks": chunks}
+    # Previous version: turn = {"question": question, "answer": answer, "chunks": chunks}
+    # Why changed: called_model records that the model answered, even with no passages,
+    # so the "What the model was given" panel still shows for small talk.
+    turn = {"question": question, "answer": answer, "chunks": chunks, "called_model": ready}
     st.session_state.turns.append(turn)
     show_turn(turn)

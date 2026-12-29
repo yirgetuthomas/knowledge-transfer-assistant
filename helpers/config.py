@@ -70,5 +70,11 @@ def require_setup() -> None:
 
 def settings_summary() -> str:
     """The choices behind one test run, as one line for the results table."""
+    # Previous version, kept for reference:
+    # return (f"chunk_size={settings.chunk_size} top_k={settings.top_k} search_mode={settings.search_mode} "
+    #         f"pages_to_read_with_model={len(settings.pages_to_read_with_model)} llm={LLM_MODEL} embed={EMBED_MODEL} judge={JUDGE_MODEL}")
+    # Why changed: record keyword_weight too, so each results.csv row shows which
+    # hybrid-merge weight produced it.
     return (f"chunk_size={settings.chunk_size} top_k={settings.top_k} search_mode={settings.search_mode} "
+            f"keyword_weight={settings.keyword_weight} "
             f"pages_to_read_with_model={len(settings.pages_to_read_with_model)} llm={LLM_MODEL} embed={EMBED_MODEL} judge={JUDGE_MODEL}")

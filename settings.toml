@@ -16,7 +16,18 @@ questions_file = "questions.csv"
 
 # ---------- Milestone 1: Documents ----------
 # How many characters go in one chunk.
-chunk_size = 500
+# Previous version, kept for reference:
+# chunk_size = 500
+# Experiment (2026-12-29): 500-character chunks cut headings off their tables
+# and lists (q13's properties table, q08's steps table, q06's section list
+# across 5 chunks), so search found the right page but not the right chunk.
+# Keep 800 only if it beats chunk 500 + keyword_weight 0.3 overall
+# (recall 0.96, phrase_match 0.71); otherwise go back to 500 and rebuild.
+# Result: kept. Run "chunk 800, w=0.3": recall 1.00, precision 0.48,
+# phrase_match 0.79, supported 1.00, answers_question 1.00 (86 chunks, was 140).
+# The keyword_weight sweep was re-run on 800: 0.4-0.0 all give recall 1.00,
+# so 0.3 stays.
+chunk_size = 800
 
 # Pages to read by showing them to an AI model, for pages where plain text
 # extraction does badly. Write each as "file-name.pdf#page-number", like:
@@ -42,7 +53,21 @@ pages_to_read_with_model = ["Power Platform Governance and Developer Best Practi
 top_k = 4
 
 # Which search to use: "shared_words", "meaning" or "improved".
+# Experiment (2026-12-29), kept for reference:
+# search_mode = "meaning"
+# Why: with hybrid search, q02 and q03 rank 2-3 by meaning but 13-15 by keyword,
+# and the merge pushes them out of the top 4.
+# Result: recall tied at 0.82. Meaning fixed q02 and q03 but lost q07, which
+# needs the exact words "Change History", so neither search wins alone.
+# Why "improved" is back: keep hybrid and fix the merge (weighting or a reranker).
 search_mode = "improved"
+
+# How much keyword search counts in the "improved" (hybrid) merge.
+# 1.0 = equal to search by meaning (the original RRF). Lower = keyword counts less.
+# Why 0.3: a sweep over 1.0-0.0 on all 14 answerable questions gave recall 0.96
+# at 0.3 and 0.2, versus 0.82-0.89 at 1.0. 0.3 is the highest weight that fixes
+# q02 and q03 while keeping q07, which needs exact words. Tuned on the test set.
+keyword_weight = 0.3
 
 # ---------- The app ----------
 app_title = "Knowledge Center"

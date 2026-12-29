@@ -78,6 +78,8 @@ def search_improved(question: str, k: int) -> list[Chunk]:
 
     Built: hybrid search, merged with Reciprocal Rank Fusion (RRF). Each chunk
     gets 1 / (60 + rank) from each list it appears in, and those add up.
+    Weighted (2026-12-29): the keyword list's share is multiplied by
+    keyword_weight from settings.toml, so keyword search counts less than meaning.
     """
     pool = k * 5                                        # look deeper than k in each list
     by_meaning = search_by_meaning(question, pool)
@@ -86,10 +88,22 @@ def search_improved(question: str, k: int) -> list[Chunk]:
     RRF_K = 60
     chunks: dict[str, Chunk] = {}                       # chunk.id -> chunk, each kept once
     fused: dict[str, float] = {}                        # chunk.id -> combined score
-    for results in (by_meaning, by_keyword):
+    # Previous version (equal weights), kept for reference:
+    # for results in (by_meaning, by_keyword):
+    #     for rank, chunk in enumerate(results, start=1):
+    #         chunks.setdefault(chunk.id, chunk)
+    #         fused[chunk.id] = fused.get(chunk.id, 0.0) + 1 / (RRF_K + rank)
+    # Why changed: with the new documents, words like "canvas", "app" and "flow"
+    # are common, so keyword search ranked the right chunk 13-15 for q02 and q03
+    # and the equal-weight merge pushed it out of the top k.
+    # Weighted RRF: the meaning list counts in full; the keyword list's share is
+    # scaled by keyword_weight (settings.toml), so it can still lift exact-term
+    # matches (like q07) without overruling a strong meaning match.
+    weighted = ((by_meaning, 1.0), (by_keyword, config.settings.keyword_weight))
+    for results, weight in weighted:
         for rank, chunk in enumerate(results, start=1):
             chunks.setdefault(chunk.id, chunk)
-            fused[chunk.id] = fused.get(chunk.id, 0.0) + 1 / (RRF_K + rank)
+            fused[chunk.id] = fused.get(chunk.id, 0.0) + weight / (RRF_K + rank)
 
     best = sorted(chunks.values(), key=lambda c: fused[c.id], reverse=True)[:k]
     for chunk in best:

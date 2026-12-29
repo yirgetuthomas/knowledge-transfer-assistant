@@ -73,6 +73,30 @@ Rules:
 # code can check the answer, its sources, and whether the documents covered it.
 
 
+# New: a one-word check before searching.
+# Why: "hi" or "thanks" used to run a search, so the answer panel showed
+# unrelated passages. Small talk now skips the search; rule 8 answers it.
+ROUTER_PROMPT = """Decide if the user's message needs a search of the team's knowledge base.
+Reply with one word:
+- chat: only a greeting, thanks, goodbye or small talk, with no request for information.
+- question: anything that asks for information, help or instructions, even if it also greets.
+If unsure, reply question."""
+
+
+def is_small_talk(message: str) -> bool:
+    """True when the message is only small talk, so no search is needed.
+
+    Why it fails safe: if the check errors, the message is treated as a question
+    and searched as before, so a real question is never left unsearched.
+    """
+    try:
+        reply = models.chat([{"role": "system", "content": ROUTER_PROMPT},
+                             {"role": "user", "content": message}], max_tokens=5)
+        return reply.strip().lower().startswith("chat")
+    except Exception:
+        return False
+
+
 def generate_answer(question: str, chunks: list[Chunk]) -> Answer:
     """Write an answer to the question from the chunks that were found.
 

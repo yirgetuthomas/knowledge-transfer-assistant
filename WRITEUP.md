@@ -2,70 +2,76 @@
 
 ## My documents and who the assistant is for
 
-I used 11 of my own work documents: Power Platform best practices, a doc template for
-Power Platform solutions, the CoE Starter Kit prerequisites, three SharePoint/PowerShell
-scripts, my Databricks GenAI study notes and mock exam, two work story files, and an
-Azure AI cert. The assistant is for a new person joining the team. Instead of digging
-through folders or asking me every time, they can ask it things like "where do I keep
-API keys?" or "how does the sharing link script work?" and get an answer with the page
-it came from. I'm starting with IT, but the plan is one folder per department later.
+I used 14 of my own documents about SharePoint, Power Platform and Microsoft 365: a
+Power Platform governance and best-practices guide, a doc template for Power Platform
+solutions, the CoE Starter Kit prerequisites, a runbook for a credential-tracking app I
+built, a guide on choosing canvas vs model-driven apps, notes on PnP Modern Search
+limits, guides for a PCF control and an SPFx web part I built, and three
+SharePoint/PowerShell scripts with a guide for each. Instead of digging through folders or asking me every time, they can
+ask things like "where do I keep API keys?" or "what properties does the GlowText
+control have?" and get an answer with the page it came from.
 
 ## Why my chunks are this size
 
-I kept chunk_size at 500 because most of my documents are short tips, bullet lists and
-small code files, so a small chunk keeps one tip or one block of code together and
-the search lands on the exact part that answers the question.
+I raised chunk_size from 500 to 800 because 500-character chunks cut headings off their
+tables and lists, so search found the right page but not the chunk with the answer.
 
 ## How it scores
 
-My best version is "baseline top_k 4":
+My best version is "chunk 800, w=0.3":
 
-- recall 0.96: the search finds almost every page that has the answer.
-- precision 0.45: less than half of the chunks it brings back are the right ones, so
-  the model gets some extra noise to read.
-- phrase_match 0.93: 13 of 14 answers have the key phrase I expected.
-- declined_correctly 1.00: when my documents don't have the answer (vacation days),
-  it says so and doesn't make something up.
-- supported 0.93: the judge found almost every answer backed by the passages.
-- answers_question 0.93: almost every answer actually responds to what was asked.
+- recall 1.00: the search finds every page that has the answer.
+- precision 0.48: about half of the chunks it brings back are the right ones, so the
+  model still reads some extra text.
+- phrase_match 0.79: 11 of 14 answers have the exact phrase I expected. The other three
+  are right but worded differently.
+- declined_correctly 1.00: when my documents don't have the answer (vacation days), it
+  says so and doesn't make something up.
+- supported 1.00: the judge found every answer backed by the passages.
+- answers_question 1.00: every answer responds to what was asked.
 
-The judge agreed with my own hand scores on 13 of 14 answers (93%).
+I scored this run by hand: 14 correct, 1 wrong. The judge agreed with me on 13 of 14
+answers (93%).
 
 ## Which version is better, and why
 
-I compared "baseline top_k 4" with "top_k 6". I expected more chunks to help, but top_k 4
-was better on almost everything:
+I compared "new-knowledge-base" (hybrid search with equal weights, chunks of 500) with
+"chunk 800, w=0.3". "chunk 800, w=0.3" is better on every score:
 
-| | top_k 4 | top_k 6 |
-|---|---|---|
-| recall | 0.96 | 0.89 |
-| precision | 0.45 | 0.35 |
-| phrase_match | 0.93 | 0.86 |
-| answers_question | 0.93 | 0.86 |
-| tokens | 29,478 | 36,301 |
+| | new-knowledge-base | meaning only | hybrid weighted w=0.3 | chunk 800, w=0.3 |
+|---|---|---|---|---|
+| recall | 0.75* | 0.82 | 0.96 | 1.00 |
+| precision | 0.38 | 0.43 | 0.45 | 0.48 |
+| phrase_match | 0.64 | 0.71 | 0.71 | 0.79 |
+| answers_question | 0.86 | 0.93 | 0.93 | 1.00 |
+| tokens | 28,894 | 28,297 | 28,678 | 36,244 |
 
-The extra two chunks were mostly from unrelated files, so precision went down and it
-used more tokens for nothing. The bigger surprise was q09 (hide the left navigation).
-With top_k 4 the search found the right code file. With top_k 6 that file dropped out
-completely and the model said it couldn't find the answer. So changing top_k didn't just
-add chunks at the bottom, it changed which chunks made it in. I'm keeping top_k at 4.
+\*0.82 with the sources I fixed for q09 after that run.
+
+Two things caused it. First, after I added the new documents, words like "canvas",
+"app" and "flow" were everywhere, so keyword search ranked the right chunk 13th to 15th
+for q02 and q03 and pushed it out of the top 4. Search by meaning alone fixed those two
+but lost q07, which needs the exact words "Change History". So I kept both and made
+keyword search count 0.3 as much as meaning (keyword_weight in settings.toml). Second,
+bigger chunks kept the GlowText properties heading with its table, and the sharing-link
+steps with their heading. The cost is about 25% more tokens. I picked both settings on
+the same 15 questions I score with, so the real scores are probably a bit lower.
 
 ## Where it still fails
 
-- q06 (what sections the solution documentation should have): the search missed it. The
-  list of sections starts on page 1 and continues on page 2, but only page 1 came back,
-  so the model saw half a list and said it couldn't find the answer.
-- q14 (steps taken when a SharePoint library was deleted): the answer went wrong. The
-  right pages were found, but the answer only gave 3 of the 6 steps. It missed the
-  PowerShell scripts, the testing and keeping users informed. The judge still marked it
-  correct, which is the one place it disagreed with me. The judge checks that what's
-  said is true, not that nothing is missing.
-- The judge also isn't fully consistent. For q15 it gave the same kind of correct
-  "not in my documents" reply a pass in one run and a fail in the other.
+- q06 (what sections the solution documentation should have): the search missed it.
+  The list is split over three chunks and the one with sections 3 to 6 didn't come
+  back, so the answer gave only 5 of 9 sections. The judge marked it correct, which is
+  where it disagreed with me. It only sees the passages search returned, so it can't
+  tell that something is missing.
+- q13 (GlowText properties): the search missed the chunk with the property table. Recall
+  still says 1.00 because another chunk from the same page came back, so the answer got
+  the five properties right but shortened the names to "Weight" instead of TextWeight.
+  Recall checks pages, not chunks, so it hid this.
 
 ## What I would try next
 
-- Let chunks overlap a little, or try a bigger chunk size for the PDFs. That should keep
-  lists like the one in q06 from getting cut between two chunks.
-- Tell the judge to also check that the answer is complete, not just true, so it would
-  catch answers like q14 that leave steps out.
+- When a chunk comes back, also give the model the chunk right after it from the same
+  document. That should complete split lists like q06 and the property table in q13.
+- Write five new questions I didn't use for tuning and run them, to see if
+  keyword_weight 0.3 and chunk size 800 hold up on questions they weren't picked for.
