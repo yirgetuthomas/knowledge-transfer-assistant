@@ -23,11 +23,17 @@ chunk_size = 500
 # pages_to_read_with_model = ["parking-permit-regulations.pdf#1"]
 # Previous version (starter), kept for reference:
 # pages_to_read_with_model = []
-# Fix 4: read this page with the model.
-# Why: plain text extraction puts a tab between every word in this PDF, and
-# page 6 holds the appendices (naming conventions, DLP and environment-variable
-# patterns), the most structured content in my documents.
-pages_to_read_with_model = ["Power Platform BestPractices.pdf#6"]
+# Fix 4 (previous version, kept for reference):
+# pages_to_read_with_model = ["Power Platform BestPractices.pdf#6"]
+# Why it was replaced: the PDF was renamed and re-exported with an introduction
+# added on page 1, so the appendices moved and now run across pages 6 and 7.
+# The re-export from Word also fixed the tab-between-every-word problem, so
+# plain text extraction now works on every page.
+# Why the model still reads pages 6 and 7: they hold the appendices (naming
+# conventions, DLP and environment-variable patterns), the most structured
+# content in my documents.
+pages_to_read_with_model = ["Power Platform Governance and Developer Best Practices.pdf#6",
+                            "Power Platform Governance and Developer Best Practices.pdf#7"]
 
 # After changing anything in this section, run: python build_index.py
 
@@ -73,4 +79,4 @@ HR = ""
 Finance = ""
 Operations = ""
 Sales = ""
-"Research & Development" = ""   # new: no documents yet, so it shows "Coming soon"
+"Research & Development" = ""

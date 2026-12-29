@@ -14,3 +14,8 @@ __pycache__/
 # Previous version (static/ held only copies, so it was ignored):
 # static/
 # Why changed: the documents now live in static/documents and are pushed to GitHub.
+
+# Starter sample files (made-up Larkhaven documents and questions).
+# Kept on disk for reference, not pushed: the assistant uses static/documents.
+sample_documents/
+sample_questions.csv
