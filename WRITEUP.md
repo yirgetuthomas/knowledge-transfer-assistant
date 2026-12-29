@@ -68,6 +68,10 @@ the same 15 questions I score with, so the real scores are probably a bit lower.
   still says 1.00 because another chunk from the same page came back, so the answer got
   the five properties right but shortened the names to "Weight" instead of TextWeight.
   Recall checks pages, not chunks, so it hid this.
+- Source links online: the clickable links work when I run the app locally, but on
+  Streamlit Community Cloud they return "File not found". A test file without spaces in
+  its name opened fine, so the spaces in my file names are the cause. Online, the links
+  still show which file and page the answer came from.
 
 ## What I would try next
 
